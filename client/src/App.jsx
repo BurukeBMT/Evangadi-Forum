@@ -5,6 +5,7 @@ import axiosInstance from "./API/axios";
 import ProtectedRoute from "./context/ProtectedRoutes";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
+import Chatbot from "./components/Chatbot/Chatbot";
 import LandingPage from "./pages/LandingPage/LandingPage";
 import HomePage from "./components/HomePage/Homepage";
 import AskQuestion from "./pages/AskQuestion/AskQuestion";
@@ -158,6 +159,8 @@ function App() {
         </Routes>
       </div>
       <Footer />
+      {/* Show chatbot only when user is logged in */}
+      {token && <Chatbot />}
     </div>
   );
 }

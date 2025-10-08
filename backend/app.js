@@ -6,6 +6,7 @@ const createTables = require("./db/dbSchema");
 const userRoutes = require("./routes/userRoutes");
 const questionRoutes = require("./routes/questionRoutes");
 const answerRoutes = require("./routes/answerRoute");
+const chatbotRoutes = require("./routes/chatbotRoutes");
 
 const app = express();
 const port = process.env.PORT || 5500;
@@ -18,6 +19,7 @@ app.use(express.json());
 app.use("/api/users", userRoutes);
 app.use("/api/question", questionRoutes);
 app.use("/api/answers", answerRoutes);
+app.use("/api/chatbot", chatbotRoutes);
 
 // Endpoint to create tables
 app.get("/create-table", createTables);
