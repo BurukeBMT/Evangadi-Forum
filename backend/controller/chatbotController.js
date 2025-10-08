@@ -1,67 +1,46 @@
 const dbConnection = require("../db/dbConfig");
 const { StatusCodes } = require("http-status-codes");
+const OpenAI = require("openai");
+
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+});
 
 // Function to generate AI-powered responses
-function generateBotResponse(userMessage) {
-  const message = userMessage.toLowerCase();
+async function generateBotResponse(userMessage) {
+  try {
+    const completion = await openai.chat.completions.create({
+      model: "gpt-3.5-turbo",
+      messages: [
+        {
+          role: "system",
+          content: "You are a helpful assistant for the Evangadi Forum, a Q&A platform for developers and learners. Help users with forum navigation, asking questions, answering questions, account management, and general guidance. Be friendly, concise, and provide step-by-step instructions when needed. If the user asks about technical topics, provide accurate information but encourage them to post questions on the forum for community help."
+        },
+        {
+          role: "user",
+          content: userMessage
+        }
+      ],
+      max_tokens: 500,
+      temperature: 0.7,
+    });
 
-  // Greeting responses
-  if (message.match(/\b(hi|hello|hey|greetings)\b/)) {
-    return "Hello! I'm the Evangadi Forum Assistant. I'm here to help you navigate the forum, answer questions, and provide guidance. How can I assist you today?";
+    return completion.choices[0].message.content.trim();
+  } catch (error) {
+    console.error("Error generating bot response:", error.message);
+    // Fallback to basic responses if OpenAI fails
+    const message = userMessage.toLowerCase();
+
+    if (message.match(/\b(hi|hello|hey|greetings)\b/)) {
+      return "Hello! I'm the Evangadi Forum Assistant. How can I help you today?";
+    }
+
+    if (message.match(/\b(help|support)\b/)) {
+      return "I can help you with forum navigation, asking questions, and general guidance. What do you need help with?";
+    }
+
+    return "I'm here to help! Please ask me about using the Evangadi Forum or any questions you have.";
   }
-
-  // How to ask a question
-  if (message.match(/\b(ask|post|create|submit)\b.*\b(question|query)\b/)) {
-    return "To ask a question:\n1. Click on 'Ask Question' in the navigation menu\n2. Enter a descriptive title for your question\n3. Provide detailed description of your problem\n4. Add relevant tags (optional)\n5. Click 'Submit' to post your question\n\nMake sure to provide as much detail as possible to get better answers!";
-  }
-
-  // How to answer a question
-  if (message.match(/\b(answer|respond|reply)\b.*\b(question)\b/)) {
-    return "To answer a question:\n1. Browse questions on the Home page\n2. Click on any question to view details\n3. Read the question carefully\n4. Type your answer in the answer box\n5. Click 'Submit Answer'\n\nProvide clear, helpful answers to help the community!";
-  }
-
-  // Account/Login help
-  if (message.match(/\b(login|sign in|account|register|signup)\b/)) {
-    return "Account Help:\n• To create an account: Click 'Join' and fill in your details\n• To login: Click 'Sign In' and enter your credentials\n• Forgot password: Click 'Forgot Password' on the login page\n• Your account gives you access to ask questions, provide answers, and participate in the community!";
-  }
-
-  // Search help
-  if (message.match(/\b(search|find|look for)\b/)) {
-    return "To search for questions:\n• Browse all questions on the Home page\n• Use the search bar to filter questions by keywords\n• Click on any question to view full details and answers\n• Questions are sorted by most recent by default";
-  }
-
-  // Community guidelines
-  if (message.match(/\b(rules|guidelines|policy|community)\b/)) {
-    return "Community Guidelines:\n• Be respectful and professional\n• Ask clear, well-defined questions\n• Provide helpful, accurate answers\n• No spam or inappropriate content\n• Give credit where credit is due\n• Help create a positive learning environment!";
-  }
-
-  // Tags help
-  if (message.match(/\b(tag|category|label)\b/)) {
-    return "Tags help categorize questions and make them easier to find. When asking a question, you can add tags like 'javascript', 'react', 'python', etc. to help others find questions in their area of expertise.";
-  }
-
-  // Profile help
-  if (message.match(/\b(profile|my questions|my answers)\b/)) {
-    return "Profile Features:\n• View all your asked questions\n• See your provided answers\n• Edit or delete your content\n• Track your contributions to the community\n\nYour profile helps you manage your forum activity!";
-  }
-
-  // Notification/updates
-  if (message.match(/\b(notification|alert|update|email)\b/)) {
-    return "Currently, you can check for updates by visiting the Home page to see new questions and answers. Stay tuned for notification features in future updates!";
-  }
-
-  // General help
-  if (message.match(/\b(help|support|how|what)\b/)) {
-    return "I can help you with:\n• How to ask questions\n• How to answer questions\n• Account and login issues\n• Searching for questions\n• Community guidelines\n• Using tags\n\nJust ask me anything about using the Evangadi Forum!";
-  }
-
-  // Thank you
-  if (message.match(/\b(thank|thanks|appreciate)\b/)) {
-    return "You're welcome! I'm happy to help. If you have any other questions about using the forum, feel free to ask! 😊";
-  }
-
-  // Default response
-  return "I'm here to help! I can assist you with:\n• Asking and answering questions\n• Navigating the forum\n• Account management\n• Community guidelines\n\nCould you please provide more details about what you need help with?";
 }
 
 // Get chat history for a user
@@ -109,7 +88,7 @@ async function sendMessage(req, res) {
     );
 
     // Generate bot response
-    const botResponse = generateBotResponse(message);
+    const botResponse = await generateBotResponse(message);
 
     // Save bot response
     const [botMessageResult] = await dbConnection.query(
