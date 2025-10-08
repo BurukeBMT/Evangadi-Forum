@@ -45,7 +45,7 @@ async function generateBotResponse(userMessage) {
 
 // Get chat history for a user
 async function getChatHistory(req, res) {
-  const userId = req.user.user_id;
+  const userId = req.user.userid;
   const limit = req.query.limit ? parseInt(req.query.limit) : 50;
 
   try {
@@ -72,7 +72,7 @@ async function getChatHistory(req, res) {
 // Send a message and get bot response
 async function sendMessage(req, res) {
   const { message } = req.body;
-  const userId = req.user.user_id;
+  const userId = req.user.userid;
 
   if (!message || message.trim() === "") {
     return res.status(StatusCodes.BAD_REQUEST).json({
@@ -120,7 +120,7 @@ async function sendMessage(req, res) {
 
 // Delete chat history for a user
 async function deleteChatHistory(req, res) {
-  const userId = req.user.user_id;
+  const userId = req.user.userid;
 
   try {
     await dbConnection.query("DELETE FROM chatMessages WHERE user_id = ?", [
