@@ -1,8 +1,5 @@
-# TODO: Switch Chatbot from Hugging Face to Gemini
+# TODO List for Hiding Sidebar on Landing Page
 
-## Tasks
-- [x] Update backend/controller/chatbotController.js to use Gemini API
-- [x] Remove @huggingface/inference from backend/package.json
-- [x] Remove unused backend/llama.cpp directory
-- [x] Install updated dependencies
-- [x] Test chatbot functionality (server started successfully)
+- [x] Update hideSidebarPaths in client/src/App.jsx to include "/"
+- [x] Run the client application
+- [ ] Test sidebar visibility on landing page, login, and signup pages

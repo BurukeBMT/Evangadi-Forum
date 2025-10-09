@@ -12,7 +12,10 @@ import AskQuestion from "./pages/AskQuestion/AskQuestion";
 import QuestionDetail from "./pages/QuestionDetail/QuestionDetail";
 import Login from "./pages/Login/Login";
 import SignUp from "./pages/SignUp/SignUp";
-import jwtDecode from "jwt-decode";
+import { jwtDecode } from "jwt-decode";
+
+import Sidebar from "./components/Sidebar/Sidebar";  // Added missing import
+
 import HowItWorks from "./pages/HowItWorks/HowItWorks";
 import ForgetPassword from "./pages/ForgetPassword/ForgetPassword";
 import EditQuestion from "./pages/EditQuestion/EditQuestion";
@@ -85,12 +88,23 @@ function App() {
     );
   }
 
+  // Determine if sidebar and footer should be shown
+  const hideSidebarPaths = ["/users/login", "/users/register", "/"];
+  const shouldShowSidebar = !hideSidebarPaths.includes(window.location.pathname);
+
+  const hideFooterPaths = []; // Show footer on all pages including login and signup
+
+  const shouldShowFooter = !hideFooterPaths.includes(window.location.pathname);
+
   return (
-    <div className="app-layout">
+    <div className="app-layout" style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
       <Header />
-      <div style={{ display: "flex" }}>
-        <Sidebar />
-        <div className="app-content" style={{ marginLeft: "250px", flex: 1 }}>
+      <div style={{ display: "flex", flex: 1 }}>
+        {shouldShowSidebar && <Sidebar />}
+        <div
+          className="app-content"
+          style={{ flex: 1 }}
+        >
           <Routes>
             {/* Public Routes - Redirect to home if logged in */}
             <Route
@@ -156,7 +170,7 @@ function App() {
           </Routes>
         </div>
       </div>
-      <Footer />
+      {shouldShowFooter && <Footer />}
       {/* Show chatbot only when user is logged in */}
       {token && <Chatbot />}
     </div>

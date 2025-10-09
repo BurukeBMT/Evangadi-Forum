@@ -3,7 +3,7 @@ import axios from "../../API/axios";
 import { toast } from "react-toastify";
 import { Link, useNavigate } from "react-router-dom";
 import { UserContext } from "../../context/UserProvider";
-import { jwtDecode } from "jwt-decode";
+import * as jwtDecode from "jwt-decode";
 import styles from "./SignUp.module.css";
 import { Eye, EyeOff } from "lucide-react";
 const Register = () => {

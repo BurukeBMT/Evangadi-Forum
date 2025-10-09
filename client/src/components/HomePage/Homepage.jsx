@@ -18,7 +18,7 @@ const HomePage = () => {
   const [error, setError] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
-  const questionsPerPage = 7;
+  const questionsPerPage = 1000; // Set high number to show all newest questions
   const navigate = useNavigate();
 
   useEffect(() => {

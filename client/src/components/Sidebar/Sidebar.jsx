@@ -1,24 +1,10 @@
-import React, { useEffect, useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
-import axios from "axios";
+import React from "react";
+import { Link, useLocation } from "react-router-dom";
+import { FaHome, FaQuestionCircle, FaRobot, FaTags, FaChartBar, FaComments, FaFileAlt, FaUsers, FaBuilding } from "react-icons/fa";
 import styles from "./Sidebar.module.css";
 
 const Sidebar = () => {
-  const [users, setUsers] = useState([]);
   const location = useLocation();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    // Fetch users from backend API
-    axios
-      .get("/api/users")
-      .then((response) => {
-        setUsers(response.data.users);
-      })
-      .catch((error) => {
-        console.error("Error fetching users:", error);
-      });
-  }, []);
 
   const isActive = (path) => location.pathname === path;
 
@@ -28,70 +14,63 @@ const Sidebar = () => {
         <ul>
           <li className={isActive("/") ? styles.active : ""}>
             <Link to="/">
-              <span role="img" aria-label="home">
-                🏠
-              </span>{" "}
+              <FaHome className={styles.icon} />
               Home
             </Link>
           </li>
           <li className={isActive("/questions") ? styles.active : ""}>
             <Link to="/questions">
-              <span role="img" aria-label="questions">
-                ❓
-              </span>{" "}
+              <FaQuestionCircle className={styles.icon} />
               Questions
             </Link>
           </li>
           <li className={isActive("/ai-assist") ? styles.active : ""}>
             <Link to="/ai-assist">
-              <span role="img" aria-label="ai assist">
-                🤖
-              </span>{" "}
+              <FaRobot className={styles.icon} />
               AI Assist <span className={styles.labs}>Labs</span>
+            </Link>
+          </li>
+          <li className={isActive("/tags") ? styles.active : ""}>
+            <Link to="/tags">
+              <FaTags className={styles.icon} />
+              Tags
+            </Link>
+          </li>
+          <li className={isActive("/challenges") ? styles.active : ""}>
+            <Link to="/challenges">
+              <FaChartBar className={styles.icon} />
+              Challenges
             </Link>
           </li>
           <li className={isActive("/chat") ? styles.active : ""}>
             <Link to="/chat">
-              <span role="img" aria-label="chat">
-                💬
-              </span>{" "}
+              <FaComments className={styles.icon} />
               Chat
+            </Link>
+          </li>
+          <li className={isActive("/articles") ? styles.active : ""}>
+            <Link to="/articles">
+              <FaFileAlt className={styles.icon} />
+              Articles
             </Link>
           </li>
           <li className={isActive("/users") ? styles.active : ""}>
             <Link to="/users">
-              <span role="img" aria-label="users">
-                👥
-              </span>{" "}
+              <FaUsers className={styles.icon} />
               Users
             </Link>
           </li>
-          <li>
-            <button
-              className={styles.chatbotButton}
-              onClick={() => {
-                // Open chatbot window or navigate to chat page
-                navigate("/chatbot");
-              }}
-            >
-              <span role="img" aria-label="chatbot">
-                🤖
-              </span>{" "}
-              Chatbot
-            </button>
+          <li className={isActive("/companies") ? styles.active : ""}>
+            <Link to="/companies">
+              <FaBuilding className={styles.icon} />
+              Companies
+            </Link>
           </li>
+          {/* Removed Chatbot button as per new requirements */}
         </ul>
       </nav>
-      <div className={styles.userList}>
-        <h3>Users</h3>
-        <ul>
-          {users.map((user) => (
-            <li key={user.id}>
-              <Link to={`/users/${user.id}`}>{user.username}</Link>
-            </li>
-          ))}
-        </ul>
-      </div>
+
+      {/* Removed Collectives and Teams sections as per user request */}
     </div>
   );
 };
