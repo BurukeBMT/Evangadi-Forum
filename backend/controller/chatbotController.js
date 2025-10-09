@@ -1,34 +1,24 @@
 const dbConnection = require("../db/dbConfig");
 const { StatusCodes } = require("http-status-codes");
-const OpenAI = require("openai");
+const { GoogleGenerativeAI } = require("@google/generative-ai");
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY);
 
 // Function to generate AI-powered responses
 async function generateBotResponse(userMessage) {
   try {
-    const completion = await openai.chat.completions.create({
-      model: "gpt-3.5-turbo",
-      messages: [
-        {
-          role: "system",
-          content: "You are a helpful assistant for the Evangadi Forum, a Q&A platform for developers and learners. Help users with forum navigation, asking questions, answering questions, account management, and general guidance. Be friendly, concise, and provide step-by-step instructions when needed. If the user asks about technical topics, provide accurate information but encourage them to post questions on the forum for community help."
-        },
-        {
-          role: "user",
-          content: userMessage
-        }
-      ],
-      max_tokens: 500,
-      temperature: 0.7,
-    });
+    const model = genAI.getGenerativeModel({ model: "gemini-pro" });
 
-    return completion.choices[0].message.content.trim();
+    const prompt = `You are a helpful assistant for the Evangadi Forum, a Q&A platform for developers and learners. Help users with forum navigation, asking questions, answering questions, account management, and general guidance. Be friendly, concise, and provide step-by-step instructions when needed. Answer general technical questions directly and accurately. If appropriate, encourage users to post specific questions on the forum for community help.
+
+User: ${userMessage}`;
+
+    const result = await model.generateContent(prompt);
+    const response = await result.response;
+    return response.text().trim();
   } catch (error) {
     console.error("Error generating bot response:", error.message);
-    // Fallback to basic responses if OpenAI fails
+    // Fallback to basic responses if Google AI fails
     const message = userMessage.toLowerCase();
 
     if (message.match(/\b(hi|hello|hey|greetings)\b/)) {

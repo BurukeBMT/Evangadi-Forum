@@ -135,3 +135,7 @@ This project is licensed under the ISC License.
 ## Contact
 
 For questions or support, please contact the development team.
+
+
+node -e "console.log(require('crypto').randomBytes(64).toString('hex'))"
+to generate JWT_Secret Key
