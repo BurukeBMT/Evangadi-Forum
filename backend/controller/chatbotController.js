@@ -1,27 +1,25 @@
 const dbConnection = require("../db/dbConfig");
 const { StatusCodes } = require("http-status-codes");
-const { HfInference } = require("@huggingface/inference");
+const { GoogleGenerativeAI } = require("@google/generative-ai");
 
-const hf = new HfInference(process.env.HF_TOKEN);
+const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
 
 // Function to generate AI-powered responses
 async function generateBotResponse(userMessage) {
   try {
     const systemPrompt = `You are a helpful assistant for the Evangadi Forum, a Q&A platform for developers and learners. Help users with forum navigation, asking questions, answering questions, account management, and general guidance. Be friendly, concise, and provide step-by-step instructions when needed. Answer general technical questions directly and accurately. If appropriate, encourage users to post specific questions on the forum for community help.`;
 
-    const response = await hf.conversational({
-      model: "facebook/blenderbot-400M-distill",
-      inputs: {
-        past_user_inputs: [],
-        generated_responses: [],
-        text: `${systemPrompt}\n\nUser: ${userMessage}`,
-      },
-    });
+    const prompt = `${systemPrompt}\n\nUser: ${userMessage}\n\nAssistant:`;
 
-    return response.conversation.generated_responses[0].trim();
+    const result = await model.generateContent(prompt);
+    const response = await result.response;
+    const text = response.text().trim();
+
+    return text;
   } catch (error) {
     console.error("Error generating bot response:", error.message);
-    // Fallback to basic responses if Hugging Face API fails
+    // Fallback to basic responses if Gemini API fails
     const message = userMessage.toLowerCase();
 
     if (message.match(/\b(hi|hello|hey|greetings)\b/)) {
