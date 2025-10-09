@@ -1,0 +1,2 @@
+- [x] Update generateBotResponse function in backend/controller/chatbotController.js to use Hugging Face Inference API
+- [x] Test the updated chatbot functionality
