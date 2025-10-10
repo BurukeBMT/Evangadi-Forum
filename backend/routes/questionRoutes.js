@@ -18,6 +18,12 @@ router.post("/", authMiddleware, createQuestion);
 // Get all questions (with pagination, filters, search)
 router.get("/", authMiddleware, getAllQuestion);
 
+// Get questions by tag
+router.get("/tag/:tag_name", authMiddleware, getQuestionsByTag);
+
+// Get tags with question counts
+router.get("/tags", authMiddleware, getQuestionsByTags);
+
 // Get a single question by ID
 router.get("/:question_id", authMiddleware, getSingleQuestion);
 

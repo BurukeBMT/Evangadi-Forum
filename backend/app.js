@@ -46,6 +46,7 @@ async function startServer() {
     // Always start the server to avoid Render killing the process
     app.listen(port, () => {
       console.log(`Server listening on port ${port}`);
+      console.log('Access phpMyAdmin at http://localhost/phpmyadmin');
     });
   }
 }

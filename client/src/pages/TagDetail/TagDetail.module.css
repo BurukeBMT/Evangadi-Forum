@@ -1,0 +1,78 @@
+.tag-detail-page {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.tag-header {
+  margin-bottom: 30px;
+}
+
+.tag-header h1 {
+  font-size: 2.5em;
+  margin-bottom: 5px;
+}
+
+.tag-header p {
+  color: #666;
+  margin-bottom: 10px;
+}
+
+.tag-header a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.questions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.question-card {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.question-content h3 {
+  margin: 0 0 10px 0;
+  color: #333;
+}
+
+.question-content p {
+  margin: 0 0 10px 0;
+  color: #555;
+  line-height: 1.5;
+}
+
+.question-content small {
+  color: #888;
+}
+
+.answers-section h4 {
+  margin: 20px 0 10px 0;
+  color: #333;
+}
+
+.answer {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+}
+
+.answer p {
+  margin: 0 0 5px 0;
+}
+
+.answer small {
+  color: #888;
+}
+
+.loading, .error {
+  text-align: center;
+  padding: 40px;
+  font-size: 1.2em;
+}

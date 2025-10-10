@@ -54,8 +54,8 @@ const createTables = async (req, res) => {
   )`;
 
   try {
-    await dbConnection.execute(`CREATE DATABASE IF NOT EXISTS evangadi_forum`);
-    await dbConnection.execute(`USE evangadi_forum`);
+    await dbConnection.execute(`CREATE DATABASE IF NOT EXISTS evangadi_forum_project_db`);
+    await dbConnection.execute(`USE evangadi_forum_project_db`);
 
     await dbConnection.query(user_table);
     console.log("Users Table created successfully");
