@@ -14,14 +14,23 @@ const createTables = async (req, res) => {
     PRIMARY KEY (user_id)
   )`;
 
+  const tags_table = `CREATE TABLE IF NOT EXISTS tags (
+    tag_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50) NOT NULL UNIQUE,
+    description TEXT,
+    usage_count INT DEFAULT 0,
+    createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  )`;
+
   const question_table = `CREATE TABLE IF NOT EXISTS questionTable (
   question_id INT AUTO_INCREMENT PRIMARY KEY,
   user_id INT NOT NULL,
   title VARCHAR(200) NOT NULL,
   question_description TEXT NOT NULL,
-  tag VARCHAR(40),
+  tag_id INT,
   createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (user_id) REFERENCES userTable(user_id) ON DELETE CASCADE
+  FOREIGN KEY (user_id) REFERENCES userTable(user_id) ON DELETE CASCADE,
+  FOREIGN KEY (tag_id) REFERENCES tags(tag_id) ON DELETE SET NULL
 )`;
 
   const answer_table = `CREATE TABLE IF NOT EXISTS answerTable (
@@ -45,8 +54,14 @@ const createTables = async (req, res) => {
   )`;
 
   try {
+    await dbConnection.execute(`CREATE DATABASE IF NOT EXISTS evangadi_forum`);
+    await dbConnection.execute(`USE evangadi_forum`);
+
     await dbConnection.query(user_table);
     console.log("Users Table created successfully");
+
+    await dbConnection.query(tags_table);
+    console.log("Tags Table created successfully");
 
     await dbConnection.query(question_table);
     console.log("Questions Table created successfully");

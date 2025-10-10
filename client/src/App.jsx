@@ -1,6 +1,6 @@
 import { useContext, useState, useEffect, useCallback } from "react";
 import { UserContext } from "./context/UserProvider";
-import { Route, Routes, Navigate } from "react-router-dom";
+import { Route, Routes, Navigate, useLocation } from "react-router-dom";
 import axiosInstance from "./API/axios";
 import ProtectedRoute from "./context/ProtectedRoutes";
 import Header from "./components/Header/Header";
@@ -25,6 +25,7 @@ function App() {
   const [user, setUser] = useContext(UserContext);
   const [loading, setLoading] = useState(true);
   const token = localStorage.getItem("token");
+  const location = useLocation();
   // Removed unused navigate to fix ESLint warning
 
   function isTokenExpired(token) {
@@ -90,11 +91,11 @@ function App() {
 
   // Determine if sidebar and footer should be shown
   const hideSidebarPaths = ["/users/login", "/users/register", "/"];
-  const shouldShowSidebar = !hideSidebarPaths.includes(window.location.pathname);
+  const shouldShowSidebar = !hideSidebarPaths.includes(location.pathname);
 
   const hideFooterPaths = []; // Show footer on all pages including login and signup
 
-  const shouldShowFooter = !hideFooterPaths.includes(window.location.pathname);
+  const shouldShowFooter = !hideFooterPaths.includes(location.pathname);
 
   return (
     <div className="app-layout" style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>
