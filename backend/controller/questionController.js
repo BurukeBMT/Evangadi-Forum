@@ -1,4 +1,4 @@
-de const dbConnection = require("../db/dbConfig");
+const dbConnection = require("../db/dbConfig");
 
 // Create Question
 async function createQuestion(req, res) {
@@ -214,36 +214,6 @@ async function deleteQuestion(req, res) {
   }
 }
 
-// New function to get questions grouped by tags
-async function getQuestionsByTags(req, res) {
-  try {
-    const [rows] = await dbConnection.query(`
-      SELECT
-        t.name AS tag_name,
-        COUNT(q.question_id) AS question_count,
-        JSON_ARRAYAGG(
-          JSON_OBJECT(
-            'question_id', q.question_id,
-            'title', q.title,
-            'question_description', q.question_description,
-            'createdAt', q.createdAt,
-            'user_name', u.user_name
-          )
-        ) AS questions
-      FROM tags t
-      LEFT JOIN questionTable q ON t.tag_id = q.tag_id
-      LEFT JOIN userTable u ON q.user_id = u.user_id
-      GROUP BY t.tag_id, t.name
-      ORDER BY question_count DESC
-    `);
-
-    res.status(200).json(rows);
-  } catch (err) {
-    console.error("Error in getQuestionsByTags:", err);
-    res.status(500).json({ error: "Internal Server Error" });
-  }
-}
-
 async function getQuestionsByTags(req, res) {
   try {
     const [rows] = await dbConnection.query(
@@ -296,4 +266,3 @@ async function getQuestionsByTag(req, res) {
 }
 
 module.exports = { createQuestion, getAllQuestion, getSingleQuestion, updateQuestion, deleteQuestion, getQuestionsByTags, getQuestionsByTag };
-

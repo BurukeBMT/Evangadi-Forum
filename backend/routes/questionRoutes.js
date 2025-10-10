@@ -9,6 +9,8 @@ const {
   getSingleQuestion,
   updateQuestion,
   deleteQuestion,
+  getQuestionsByTags,
+  getQuestionsByTag,
 } = require("../controller/questionController");
 
 // Question Endpoints

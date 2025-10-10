@@ -5,6 +5,7 @@ import './Tags.module.css';
 
 const Tags = () => {
   const [tags, setTags] = useState([]);
+  const [searchTerm, setSearchTerm] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const navigate = useNavigate();
@@ -25,6 +26,10 @@ const Tags = () => {
     fetchTags();
   }, []);
 
+  const filteredTags = tags.filter(tag =>
+    tag.tag_name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   if (loading) return <div className="loading">Loading tags...</div>;
   if (error) return <div className="error">{error}</div>;
 
@@ -32,8 +37,16 @@ const Tags = () => {
     <div className="tags-page">
       <h1>Tags</h1>
       <p>Browse questions by topic</p>
+      <div className="search-box">
+        <input
+          type="text"
+          placeholder="Search tags..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+      </div>
       <div className="tags-grid">
-        {tags.map((tag) => (
+        {filteredTags.map((tag) => (
           <div key={tag.tag_id} className="tag-card" onClick={() => navigate(`/tags/${tag.tag_name}`)}>
             <h3>{tag.tag_name}</h3>
             <p>{tag.question_count} questions</p>

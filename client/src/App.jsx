@@ -21,6 +21,9 @@ import ForgetPassword from "./pages/ForgetPassword/ForgetPassword";
 import EditQuestion from "./pages/EditQuestion/EditQuestion";
 import EditAnswer from "./pages/EditAnswer/EditAnswer";
 
+import Tags from "./pages/Tags/Tags";
+import TagDetail from "./pages/TagDetail/TagDetail";
+
 function App() {
   const [user, setUser] = useContext(UserContext);
   const [loading, setLoading] = useState(true);
@@ -132,6 +135,22 @@ function App() {
               element={
                 <ProtectedRoute>
                   <HomePage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/tags"
+              element={
+                <ProtectedRoute>
+                  <Tags />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/tags/:tag_name"
+              element={
+                <ProtectedRoute>
+                  <TagDetail />
                 </ProtectedRoute>
               }
             />
